@@ -1,0 +1,48 @@
+<h2>Add Student</h2>
+
+<div>
+  <input
+    type="text"
+    placeholder="Name"
+    [(ngModel)]="student.name">
+
+  <input
+    type="email"
+    placeholder="Email"
+    [(ngModel)]="student.email">
+
+  <input
+    type="text"
+    placeholder="Course"
+    [(ngModel)]="student.course">
+
+  <button (click)="saveStudent()">
+    Add Student
+  </button>
+</div>
+
+<hr>
+
+<h2>Student List</h2>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Course</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let s of students">
+    <td>{{ s.id }}</td>
+    <td>{{ s.name }}</td>
+    <td>{{ s.email }}</td>
+    <td>{{ s.course }}</td>
+    <td>
+      <button (click)="deleteStudent(s.id)">
+        Delete
+      </button>
+    </td>
+  </tr>
+</table>
